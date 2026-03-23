@@ -43,6 +43,34 @@ pip install -e .
 n8n-scan ./my-workflows
 ```
 
+Output:
+```
+============================================================
+n8n Workflow Dependency Scanner
+============================================================
+Workflows dir : ./my-workflows
+n8n API       : http://localhost:5678
+Mode          : CHECK ONLY
+
+Found 3 package(s) total:
+    (built-in)   n8n-nodes-base
+               node types: n8n-nodes-base.code, n8n-nodes-base.httpRequest
+    (community)  n8n-nodes-slack
+               node types: n8n-nodes-slack.message
+    (community)  n8n-nodes-telegram
+               node types: n8n-nodes-telegram.send
+
+Checking 2 community package(s) ...
+
+  [✓] n8n-nodes-slack
+  [✗] n8n-nodes-telegram
+
+Missing package(s): n8n-nodes-telegram
+
+Run with --install to install them automatically:
+  n8n-scan ./my-workflows --install
+```
+
 ### Check and install missing packages
 
 ```bash
@@ -65,6 +93,31 @@ n8n-scan ./my-workflows --json
 
 Returns a JSON object listing all packages, their types, and installation status. Exit code 1 if anything is missing.
 
+Example output:
+```json
+{
+  "total_workflows": 2,
+  "packages": {
+    "n8n-nodes-base": {
+      "is_builtin": true,
+      "is_installed": null,
+      "node_types": ["n8n-nodes-base.code", "n8n-nodes-base.httpRequest"]
+    },
+    "n8n-nodes-slack": {
+      "is_builtin": false,
+      "is_installed": true,
+      "node_types": ["n8n-nodes-slack.message"]
+    },
+    "n8n-nodes-telegram": {
+      "is_builtin": false,
+      "is_installed": false,
+      "node_types": ["n8n-nodes-telegram.send"]
+    }
+  },
+  "missing": ["n8n-nodes-telegram"]
+}
+```
+
 ### Custom nodes directory
 
 ```bash
@@ -83,7 +136,13 @@ result = scan(
 )
 
 for pkg in result.missing_packages:
-    print(f"Missing: {pkg.name} (uses: {', '.join(pkg.node_types)})")
+    print(f"Missing: {pkg.name} (uses: {', '.join(pkg.node_types)})\"")
+
+# Access results programmatically
+print(f"Total packages: {len(result.packages)}")
+print(f"Built-in: {len(result.builtin_packages)}")
+print(f"Community: {len(result.community_packages)}")
+print(f"Missing: {len(result.missing_packages)}")
 ```
 
 ## Development
