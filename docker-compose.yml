@@ -1,0 +1,16 @@
+version: "3.8"
+
+services:
+  n8n-scan:
+    build: .
+    container_name: n8n-dependency-scanner
+    environment:
+      - N8N_API_URL=${N8N_API_URL:-http://host.docker.internal:5678}
+    volumes:
+      - ${WORKFLOWS_DIR:-.}/workflows:/data/workflows
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    # Example commands:
+    # Check:   docker compose run n8n-scan /data/workflows
+    # Install: docker compose run n8n-scan /data/workflows --install
+    # JSON:    docker compose run n8n-scan /data/workflows --json
