@@ -1,6 +1,6 @@
 ---
 name: n8n-dependency-scan
-description: Scan n8n workflows to identify and install missing community node packages
+description: "Scan n8n workflows to identify and install missing community node packages"
 version: 0.1.0
 ---
 

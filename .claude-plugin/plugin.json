@@ -1,0 +1,13 @@
+{
+  "name": "n8n-dependency-scan",
+  "version": "0.1.0",
+  "description": "Reads n8n workflow files and lists the community node packages they need, and which are missing. Installs nothing and calls no service.",
+  "author": {
+    "name": "Justice E. Chase",
+    "url": "https://github.com/justice8096"
+  },
+  "license": "CC0-1.0",
+  "homepage": "https://github.com/justice8096/n8n-dependency-scanner",
+  "repository": "https://github.com/justice8096/n8n-dependency-scanner",
+  "keywords": ["n8n", "workflows", "dependencies", "community-nodes", "automation"]
+}
