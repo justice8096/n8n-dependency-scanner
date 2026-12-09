@@ -7,7 +7,7 @@ name = "n8n-dependency-scanner"
 version = "0.1.0"
 description = "Scans n8n workflow JSONs, identifies required community node packages, checks installation status, and optionally installs missing ones"
 requires-python = ">=3.10"
-license = "MIT"
+license = { text = "CC0-1.0" }
 readme = "README.md"
 keywords = ["n8n", "workflow", "dependency", "scanner", "community-nodes", "automation"]
 authors = [{ name = "Justice E. Chase" }]
@@ -15,7 +15,7 @@ classifiers = [
     "Development Status :: 4 - Beta",
     "Environment :: Console",
     "Intended Audience :: Developers",
-    "License :: OSI Approved :: MIT License",
+    "License :: CC0 1.0 Universal (CC0 1.0) Public Domain Dedication",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",

@@ -156,4 +156,4 @@ mypy src/
 
 ## License
 
-MIT
+CC0-1.0. See `LICENSE`.
